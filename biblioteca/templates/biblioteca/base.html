@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Biblioteca{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'biblioteca/css/styles.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <h1>📚 BiblioTeca</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{% url 'biblioteca:lista_libros' %}">Libros</a></li>
+            <li><a href="{% url 'biblioteca:lista_autores' %}">Autores</a></li>
+            <li><a href="{% url 'biblioteca:lista_prestamos' %}">Préstamos</a></li>
+            {% if user.is_authenticated %}
+                <li>
+                    <span class="nav-user">
+                        👤 {{ user.username }}
+                        {% if user.is_staff %}<span class="badge-admin">Admin</span>{% endif %}
+                    </span>
+                </li>
+                <li>
+                    <form method="post" action="{% url 'logout' %}" style="display:inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-gold" style="padding:6px 14px">Salir</button>
+                    </form>
+                </li>
+            {% else %}
+                <li><a href="{% url 'login' %}" class="btn btn-gold" style="padding:6px 14px">Iniciar Sesión</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <div class="container">
+        {% for msg in messages %}
+            <div class="alert alert-{{ msg.tags }}">{{ msg }}</div>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2025 BiblioTeca. Sistema de Gestión de Biblioteca.</p>
+        <p>Desarrollado con Django 🐍</p>
+    </div>
+</footer>
+
+</body>
+</html>

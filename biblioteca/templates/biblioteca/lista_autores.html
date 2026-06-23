@@ -1,0 +1,44 @@
+{% extends 'biblioteca/base.html' %}
+
+{% block title %}Autores - BiblioTeca{% endblock %}
+
+{% block content %}
+<div class="section-header">
+    <h1 class="section-title">✍️ Autores</h1>
+    {% if user.is_authenticated %}
+        <a href="{% url 'biblioteca:crear_autor' %}" class="btn btn-primary">+ Nuevo Autor</a>
+    {% endif %}
+</div>
+
+<div class="tabla-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Nacionalidad</th>
+                <th>Libros</th>
+                {% if user.is_authenticated %}<th>Opciones</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for autor in autores %}
+            <tr>
+                <td>{{ autor.nombre }}</td>
+                <td>{{ autor.nacionalidad|default:"-" }}</td>
+                <td>{{ autor.libros.count }}</td>
+                {% if user.is_authenticated %}
+                <td>
+                    <a href="{% url 'biblioteca:editar_autor' autor.id %}" class="btn btn-warning">Editar</a>
+                    {% if user.is_staff %}
+                        <a href="{% url 'biblioteca:eliminar_autor' autor.id %}" class="btn btn-danger">Eliminar</a>
+                    {% endif %}
+                </td>
+                {% endif %}
+            </tr>
+            {% empty %}
+            <tr><td colspan="4" style="text-align:center;padding:2rem;color:#666">No hay autores registrados.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

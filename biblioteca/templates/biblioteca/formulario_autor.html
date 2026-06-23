@@ -1,0 +1,17 @@
+{% extends 'biblioteca/base.html' %}
+
+{% block title %}Nuevo Autor - BiblioTeca{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>✍️ Formulario de Autor</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success">Guardar</button>
+            <a href="{% url 'biblioteca:lista_autores' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
