@@ -4,8 +4,7 @@ import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-env_path = BASE_DIR.parent / '.env'
-load_dotenv(dotenv_path=env_path, encoding='utf-8')
+load_dotenv(os.path.join(BASE_DIR, '.env'))
 
 SECRET_KEY = 'django-insecure-biblioteca-proyecto-final-2025-clave-secreta'
 DEBUG = True
@@ -31,7 +30,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'biblioteca_project.urls'
+ROOT_URLCONF = 'configuracion.urls'
 
 TEMPLATES = [
     {
@@ -49,7 +48,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'biblioteca_project.wsgi.application'
+WSGI_APPLICATION = 'configuracion.wsgi.application'
 
 DATABASES = {
     'default': {
